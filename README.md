@@ -10,13 +10,11 @@
 
 > [!IMPORTANT]
 > 🧪 **Guía provisional de `v2.0` para probadores:** Para evaluar esta nueva generación en desarrollo utiliza temporalmente **[https://pfelipm.github.io/imgtools/](https://pfelipm.github.io/imgtools/)**. El dominio de producción ([imgtools.pablofelip.online](https://imgtools.pablofelip.online)) mantiene por ahora la versión estable `1.0` hasta finalizar las pruebas.
->
-> 🖼️ **Nota sobre las imágenes de este documento:** Las capturas de pantalla estáticas mostradas más abajo corresponden provisionalmente a la versión `1.0` y se renovarán con vistas de la interfaz `2.0` antes de la publicación definitiva en producción.
 
 <p align="center">
-  <img src="assets/imgtools-interface-01-2026-05-01.png" alt="Interfaz de ImgTools">
+  <img src="assets/imgtools-interface-01.jpg" alt="Interfaz de ImgTools">
   <br>
-  <em>Captura provisional correspondiente a la interfaz de la versión 1.0.</em>
+  <em>Interfaz de ImgTools v2.0 en modo oscuro con Modo BalBino y métricas en tiempo real.</em>
 </p>
 
 ## 🎯 ¿Qué es ImgTools y por qué existe?
@@ -106,9 +104,9 @@ Justo debajo dispones de un selector de **Perfiles rápidos** con medidas habitu
     *   **Color:** acceso rápido a **Blanco**, **Negro** o cualquier color hexadecimal mediante selector.
 
 <p align="center">
-  <img src="assets/ajustes-encuadre-2026-05-01.png" alt="Ajustes de encuadre">
+  <img src="assets/ajustes-encuadre.jpg" alt="Ajustes de encuadre">
   <br>
-  <em>Captura provisional correspondiente al panel de encuadre en la versión 1.0 (en v2.0 incluye además perfiles rápidos, orientación de origen, relleno de fondo e indicadores de lote).</em>
+  <em>Panel de encuadre v2.0: Modo BalBino, perfiles rápidos, orientación de origen, ajuste rápido y rellenos de fondo.</em>
 </p>
 
 #### 🧠 Los secretos de la Adaptación No Lineal (ANL)
@@ -138,9 +136,9 @@ La sección **`3. Efectos`** arranca plegada para aprovechar el espacio vertical
 *   **Límites proporcionales:** tanto el radio como el suavizado adaptan automáticamente su rango máximo según las dimensiones finales de exportación.
 
 <p align="center">
-  <img src="assets/ajustes-efectos-2026-05-01.png" alt="Ajustes de efectos">
+  <img src="assets/ajustes-efectos.jpg" alt="Ajustes de efectos">
   <br>
-  <em>Captura provisional correspondiente a la sección de efectos en la versión 1.0.</em>
+  <em>Secciones de efectos y exportación en ImgTools v2.0.</em>
 </p>
 
 ### 4. Exportación, métricas en tiempo real y acciones rápidas
@@ -155,9 +153,9 @@ La sección **`3. Efectos`** arranca plegada para aprovechar el espacio vertical
     *   **`Copiar al portapapeles`** (copia en `PNG` lista para pegar en Docs, Slides, WordPress o correo) y **`Restablecer`** (vuelve el proyecto a los valores por defecto).
 
 <p align="center">
-  <img src="assets/info-origen-salida-2026-05-01.png" alt="Información de salida">
+  <img src="assets/info-origen-salida.jpg" alt="Información de salida">
   <br>
-  <em>Captura provisional correspondiente a las métricas de origen y salida en la versión 1.0.</em>
+  <em>Barra superior de métricas en tiempo real con porcentaje de ahorro y comparador «Ver original».</em>
 </p>
 
 ## ⌨️ Atajos de teclado y gestos
