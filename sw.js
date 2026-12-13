@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'imgtools-cache-v2.0.0';
+const CACHE_VERSION = 'imgtools-cache-v2.0.1';
 const SHARED_CACHE_KEY = './__shared-image__';
 const APP_SHELL = [
     './',

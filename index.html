@@ -1446,10 +1446,20 @@
         showingOriginal: false
     };
 
+    const enlPowerFormatter = new Intl.NumberFormat(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const byteFormatters = new Map();
     function formatBytes(bytes, decimals = 1) {
-        if (bytes === 0) return '0 B';
-        const k = 1024, dm = decimals < 0 ? 0 : decimals, sizes = ['B', 'KB', 'MB', 'GB'], i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+        if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+        const k = 1024;
+        const dm = decimals < 0 ? 0 : decimals;
+        const sizes = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
+        let fmt = byteFormatters.get(dm);
+        if (!fmt) {
+            fmt = new Intl.NumberFormat(undefined, { maximumFractionDigits: dm, useGrouping: false });
+            byteFormatters.set(dm, fmt);
+        }
+        return fmt.format(bytes / Math.pow(k, i)) + ' ' + sizes[i];
     }
 
     async function yieldToMain() {
@@ -2986,7 +2996,7 @@
         elements.enlSafeVal.textContent = elements.enlSafe.value + '%';
         elements.enlBiasXVal.textContent = (elements.enlBiasX.value > 0 ? '+' : '') + elements.enlBiasX.value + '%';
         elements.enlBiasYVal.textContent = (elements.enlBiasY.value > 0 ? '+' : '') + elements.enlBiasY.value + '%';
-        elements.enlPowerVal.textContent = parseFloat(elements.enlPower.value).toFixed(1);
+        elements.enlPowerVal.textContent = enlPowerFormatter.format(parseFloat(elements.enlPower.value));
         
         elements.enlAxisLabel.textContent = 'Adaptando: ' + (state.enlAxis === 'x' ? 'Ancho' : 'Alto');
 
@@ -5008,8 +5018,12 @@
     }
     window.addEventListener('resize', () => { if (image) updateCanvas(); });
 
-    const APP_VERSION = 'v2.0.0';
+    const APP_VERSION = 'v2.0.1';
     const APP_BUILD_DATE = '13/12/2026';
+
+    if (elements.enlPowerVal && elements.enlPower) {
+        elements.enlPowerVal.textContent = enlPowerFormatter.format(parseFloat(elements.enlPower.value) || 2);
+    }
 
     const versionBadge = document.getElementById('app-version-badge');
     if (versionBadge) {

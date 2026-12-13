@@ -3,7 +3,7 @@
 > La herramienta definitiva para conseguir que **BalBino** deje de dar la paliza 😘 con las cabeceras del blog de **GEG Spain**.
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-![Versión](https://img.shields.io/badge/Versi%C3%B3n-v2.0.0-emerald)
+![Versión](https://img.shields.io/badge/Versi%C3%B3n-v2.0.1-emerald)
 ![Actualizado](https://img.shields.io/badge/Actualizado-13_de_diciembre_de_2026-indigo)
 
 ### 🌐 Pruébalo ahora: [imgtools.pablofelip.online](https://imgtools.pablofelip.online)
