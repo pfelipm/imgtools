@@ -1111,9 +1111,6 @@
                         <button type="button" id="pwa-modal-update-btn" hidden class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">Actualizar versión</button>
                     </div>
                 </header>
-                <div id="beta-channel-notice" class="hidden mt-4 p-3 rounded-xl bg-amber-50/90 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
-                    🧪 <strong>Canal Beta en GitHub Pages:</strong> Estás viendo una versión de desarrollo (<a href="https://pfelipm.github.io/imgtools/" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-amber-700 dark:hover:text-amber-100">pfelipm.github.io/imgtools</a>). La edición estable <code>v1.0</code> sigue disponible en <a href="https://imgtools.pablofelip.online" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-amber-700 dark:hover:text-amber-100">imgtools.pablofelip.online</a>.
-                </div>
                 <div class="mt-8 flex flex-col-reverse lg:flex-row gap-8 items-center lg:items-start leading-relaxed text-sm text-gray-600 dark:text-gray-300">
                     <div class="flex-1 space-y-5">
                         <p><strong>ImgTools</strong> es una herramienta <em>experimental y algo gamberra</em> nacida de una necesidad imperiosa: conseguir que BalBino deje de dar la paliza 😘 con las proporciones de las cabeceras del blog de <a href="https://transformacioneducativa.es" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">GEG Spain</a>.</p>
@@ -5011,16 +5008,12 @@
     }
     window.addEventListener('resize', () => { if (image) updateCanvas(); });
 
-    const APP_VERSION = 'v2.0.0-beta.11';
+    const APP_VERSION = 'v2.0.0';
     const APP_BUILD_DATE = '13/12/2026';
 
     const versionBadge = document.getElementById('app-version-badge');
     if (versionBadge) {
         versionBadge.textContent = `${APP_VERSION} · ${APP_BUILD_DATE}`;
-    }
-    const betaNotice = document.getElementById('beta-channel-notice');
-    if (betaNotice && APP_VERSION.includes('beta')) {
-        betaNotice.classList.remove('hidden');
     }
 
     // Instalación PWA (Web Install API + beforeinstallprompt fallback)

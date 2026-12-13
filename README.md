@@ -3,13 +3,10 @@
 > La herramienta definitiva para conseguir que **BalBino** deje de dar la paliza 😘 con las cabeceras del blog de **GEG Spain**.
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-![Versión](https://img.shields.io/badge/Versi%C3%B3n-v2.0.0--beta.11-amber)
+![Versión](https://img.shields.io/badge/Versi%C3%B3n-v2.0.0-emerald)
 ![Actualizado](https://img.shields.io/badge/Actualizado-13_de_diciembre_de_2026-indigo)
 
-### 🌐 Acceso temporal a la versión 2.0 (Beta): [pfelipm.github.io/imgtools](https://pfelipm.github.io/imgtools/)
-
-> [!IMPORTANT]
-> 🧪 **Guía provisional de `v2.0` para probadores:** Para evaluar esta nueva generación en desarrollo utiliza temporalmente **[https://pfelipm.github.io/imgtools/](https://pfelipm.github.io/imgtools/)**. El dominio de producción ([imgtools.pablofelip.online](https://imgtools.pablofelip.online)) mantiene por ahora la versión estable `1.0` hasta finalizar las pruebas.
+### 🌐 Pruébalo ahora: [imgtools.pablofelip.online](https://imgtools.pablofelip.online)
 
 <p align="center">
   <img src="assets/imgtools-interface-01.jpg" alt="Interfaz de ImgTools">
@@ -33,7 +30,7 @@ Si además formas parte del equipo de coordinación de **GEG Spain**, conoces el
 
 ## 🆕 Novedades destacadas en ImgTools 2.0
 
-Si vienes de la versión `1.0` (o si la pruebas por primera vez), esto es lo principal que incorpora la nueva rama `v2.0`:
+Si vienes de la versión `1.0` (o si la pruebas por primera vez), esto es lo principal que incorpora la versión `2.0`:
 
 *   **Procesamiento por lotes (*Batch*) y exportación `.zip`:** trabaja igual que siempre con **1 imagen** o carga **2 o más** para editarlas con una receta común y descargar todas a la vez en un `.zip` local (modo *STORE* sin recomprimir).
 *   **Ámbito explícito (`Lote` vs `● Actual`):** insignias claras en la barra lateral y botones conmutables (`● Actual ⇄` ↔ `Todo el lote ⇄`) en **Orientación de origen** y **Ajuste rápido** para decidir en cada momento qué cambia solo en la foto visible y qué afecta a todo el lote.
@@ -178,24 +175,14 @@ La sección **`3. Efectos`** arranca plegada para aprovechar el espacio vertical
 
 ImgTools está diseñada como **Progressive Web App (PWA)** completamente autónoma: lleva todo su CSS compilado integrado y no depende de bibliotecas externas en CDN para arrancar ni exportar archivos `.zip`.
 
-1. **Instalación en escritorio o móvil:** abre **[pfelipm.github.io/imgtools](https://pfelipm.github.io/imgtools/)** y pulsa **Instalar app** en la cabecera (el botón desaparece automáticamente cuando ya estás usando la aplicación instalada en su propia ventana).
+1. **Instalación en escritorio o móvil:** abre **[imgtools.pablofelip.online](https://imgtools.pablofelip.online)** y pulsa **Instalar app** en la cabecera (el botón desaparece automáticamente cuando ya estás usando la aplicación instalada en su propia ventana).
 2. **Funcionamiento sin conexión y *Web Share Target*:** el *Service Worker* (`sw.js`) cachea la aplicación para trabajar *offline* e integra recepción directa de imágenes desde el menú *Compartir* del sistema.
-3. **Actualizaciones automáticas:** cuando se publica una nueva compilación de prueba aparece un aviso discreto abajo a la derecha con botón **Actualizar**; si lo cierras, queda un punto verde sobre el botón **`ⓘ`** y el botón **Actualizar versión** dentro de la ventana de información.
+3. **Actualizaciones automáticas:** cuando se publica una nueva versión aparece un aviso discreto abajo a la derecha con botón **Actualizar**; si lo cierras, queda un punto verde sobre el botón **`ⓘ`** y el botón **Actualizar versión** dentro de la ventana de información.
 4. **Uso local directo:** también puedes abrir `index.html` directamente en cualquier navegador moderno sin necesidad de servidor.
-
-## 🧪 Qué probar especialmente en esta Beta 2.0
-
-Si estás echando una mano probando esta beta, te agradecemos revisar especialmente:
-
-*   [ ] **Lotes mixtos (horizontales + verticales + `.zip`):** carga 3 o más fotos variadas, ajusta **Orientación de origen** o **Ajuste rápido** con los conmutadores `● Actual ⇄` / `Todo el lote ⇄`, comprueba que se refleje el punto ámbar en las miniaturas personalizadas y verifica el `.zip` descargado.
-*   [ ] **Adaptación No Lineal (ANL) + Desplazamiento individual:** activa ANL con fotos panorámicas o cuadradas, mueve el desplazamiento horizontal/vertical en fotos distintas del lote y revisa que la exportación conserve las proporciones.
-*   [ ] **Carga de `SVG` y portapapeles:** prueba a soltar o pegar (`Ctrl+V`) un logotipo `SVG` o una captura de pantalla y usa **Copiar al portapapeles** en otra app.
-*   [ ] **Modos de fondo y `JPG`:** prueba *Contener* con fondo **Desenfocado (*Blur-fill*)**, **Color** y **Transparente** (cambiando de `PNG`/`WEBP` a `JPG` para confirmar el fondo blanco automático).
-*   [ ] **Instalación PWA y ventana de información:** instala la app en Chrome/Edge o móvil, prueba el tema claro/oscuro, los atajos de teclado y que el botón **Instalar app** se oculte dentro de la ventana PWA instalada.
 
 ## 🤝 Contribuciones
 
-Ya hemos hecho caso a las peticiones populares añadiendo perfiles de Instagram, LinkedIn, YouTube y Classroom/Forms 😉, pero las propuestas de mejora, avisos de errores en esta beta y *pull requests* siguen siendo más que bienvenidas. Eso sí: el **Modo BalBino** es sagrado y no se toca.
+Ya hemos hecho caso a las peticiones populares añadiendo perfiles de Instagram, LinkedIn, YouTube y Classroom/Forms 😉, pero las propuestas de mejora, avisos de errores y *pull requests* siguen siendo más que bienvenidas. Eso sí: el **Modo BalBino** es sagrado y no se toca.
 
 ## ✍️ Autoría y agradecimientos
 
