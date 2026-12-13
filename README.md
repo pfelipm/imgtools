@@ -67,7 +67,7 @@ Justo debajo dispones de un selector de **Perfiles rápidos** con medidas habitu
 *   **Formatos admitidos:** `JPG`, `PNG`, `WEBP`, `SVG` (vectorial, rasterizado nítido a alta resolución sin contaminar el lienzo), `AVIF`, `GIF` y `BMP`.
 *   **Múltiples vías de entrada:** selector de archivos (`Ctrl/Cmd+O`), arrastrar y soltar en cualquier punto de la ventana, pegado directo desde el portapapeles (`Ctrl/Cmd+V`) o recepción desde *Compartir* en Android/escritorio cuando está instalada como PWA.
 *   **Cero fricción con 1 foto, control total con 2 o más:**
-    *   Con **1 imagen**, la barra inferior de lote permanece oculta para mantener el espacio despejado.
+    *   Con **1 imagen**, la barra de lote permanece oculta para mantener el espacio despejado.
     *   Con **2 o más imágenes**, aparece la **tira de miniaturas** con el contador (`Lote: X / N`), el peso conjunto de origen, el aviso de fotos personalizadas (`● N ajustada(s)`), el botón **`+ Añadir`** (también disponible en la sección `1. Cargar imagen`), **`Descargar actual`** para bajar solo la foto en pantalla sin esperar al lote completo y **`Vaciar lote`**.
     *   Cada miniatura muestra un punto ámbar (`●`) si tiene orientación, ajuste rápido o encuadre particular, y un botón `×` para quitarla del lote.
 
@@ -84,6 +84,12 @@ Justo debajo dispones de un selector de **Perfiles rápidos** con medidas habitu
 | **Fondo** (*Transparente*, *Desenfocado*, *Color*) | Siempre global | Etiqueta índigo **`Lote`** |
 | **3. Efectos** (*Círculo*, *Suavizado*, *Radio*) | Siempre global | Pastilla naranja **`Activo`** + **`Lote`** |
 | **4. Exportación** (*Tamaño*, *Formato*, *Escalado*, *Calidad*) | Siempre global | Resumen + etiqueta índigo **`Lote`** |
+
+<p align="center">
+  <img src="assets/imgtools-interface-02-lote.jpg" alt="ImgTools en modo PWA procesando un lote de imágenes">
+  <br>
+  <em>ImgTools v2.0 en ventana PWA independiente procesando un lote de 6 imágenes, con tira de miniaturas, etiquetas de ámbito (<code>Lote</code> / <code>● Actual</code>), conmutadores y exportación directa en <code>.zip</code>.</em>
+</p>
 
 ### 2. Encuadre, orientación, fondos y Adaptación No Lineal (ANL)
 
