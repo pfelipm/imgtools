@@ -1,0 +1,9 @@
+# Notas personales de planificación y borradores locales
+MEJORAS.md
+
+# Archivos temporales de entorno y compilación local
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+node_modules/

@@ -1118,10 +1118,10 @@
                     <div class="flex-1 space-y-5">
                         <p><strong>ImgTools</strong> es una herramienta <em>experimental y algo gamberra</em> nacida de una necesidad imperiosa: conseguir que BalBino deje de dar la paliza 😘 con las proporciones de las cabeceras del blog de <a href="https://transformacioneducativa.es" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">GEG Spain</a>.</p>
                         <p>Esta app surge para automatizar el "Workflow BalBino": adiós a subir fotos a Google Slides de 1920x1080 para luego recortarlas y pasarlas por TinyPNG. Aquí lo haces todo en un clic, con cariño, respeto y mucha eficiencia.</p>
-                        <p>Creado por <a href="https://www.linkedin.com/in/pfelipm/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">Pablo Felip Monferrer</a> y distribuido bajo licencia libre.</p>
+                        <p>Creado por <a href="https://www.linkedin.com/in/pfelipm/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">Pablo Felip Monferrer</a> y distribuido bajo licencia <a href="https://www.gnu.org/licenses/agpl-3.0" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">GNU AGPL v3</a>.</p>
                     </div>
                     <div class="shrink-0">
-                        <img src="https://drive.google.com/thumbnail?id=1pbNyTrnZeZvfWLu2Lm66f9tVQ3OqTKHx&sz=w500-h500" alt="Pablo Felip" referrerpolicy="no-referrer" onerror="this.parentElement.style.display='none'" class="w-28 h-28 rounded-full border-4 border-white dark:border-gray-700 shadow-xl object-cover bg-gray-100">
+                        <img src="./icons/avatar.webp" width="112" height="112" decoding="async" alt="Pablo Felip" onerror="this.parentElement.style.display='none'" class="w-28 h-28 rounded-full border-4 border-white dark:border-gray-700 shadow-xl object-cover bg-gray-100">
                     </div>
                 </div>
                 <footer class="mt-10 pt-6 border-t dark:border-gray-700 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500 dark:text-gray-400 font-medium">
@@ -1841,17 +1841,62 @@
         quickInputClosers.forEach(closeFn => closeFn(false));
     }
 
-    function isSvgFile(file) {
-        if (!file) return false;
-        const mime = (file.type || '').toLowerCase();
-        return mime === 'image/svg+xml' || /\.svg$/i.test(file.name || '');
-    }
+    async function sniffImageFile(file) {
+        if (!file || !file.size || typeof file.slice !== 'function') {
+            return { kind: 'unsupported', mime: '' };
+        }
+        try {
+            const headLen = Math.min(file.size, 4096);
+            const bytes = new Uint8Array(await file.slice(0, headLen).arrayBuffer());
+            if (bytes.length === 0) return { kind: 'unsupported', mime: '' };
 
-    function isSupportedImageFile(file) {
-        if (!file) return false;
-        const mime = (file.type || '').toLowerCase();
-        if (mime.startsWith('image/')) return true;
-        return /\.(jpe?g|png|webp|svg|avif|gif|bmp)$/i.test(file.name || '');
+            if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47 && bytes[4] === 0x0D && bytes[5] === 0x0A && bytes[6] === 0x1A && bytes[7] === 0x0A) {
+                return { kind: 'raster', mime: 'image/png' };
+            }
+            if (bytes.length >= 3 && bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF) {
+                return { kind: 'raster', mime: 'image/jpeg' };
+            }
+            if (bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) {
+                return { kind: 'raster', mime: 'image/webp' };
+            }
+            if (bytes.length >= 6 && bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x38 && (bytes[4] === 0x37 || bytes[4] === 0x39) && bytes[5] === 0x61) {
+                return { kind: 'raster', mime: 'image/gif' };
+            }
+            if (bytes.length >= 26 && bytes[0] === 0x42 && bytes[1] === 0x4D && bytes[6] === 0 && bytes[7] === 0 && bytes[8] === 0 && bytes[9] === 0) {
+                return { kind: 'raster', mime: 'image/bmp' };
+            }
+            if (bytes.length >= 12 && bytes[4] === 0x66 && bytes[5] === 0x74 && bytes[6] === 0x79 && bytes[7] === 0x70) {
+                const boxSize = Math.min(bytes.length, (((bytes[0] << 24) | (bytes[1] << 16) | (bytes[2] << 8) | bytes[3]) >>> 0) || 64);
+                const readBrand = (offset) => String.fromCharCode(bytes[offset], bytes[offset + 1], bytes[offset + 2], bytes[offset + 3]);
+                const majorBrand = readBrand(8);
+                if (majorBrand === 'avif' || majorBrand === 'avis') {
+                    return { kind: 'raster', mime: 'image/avif' };
+                }
+                for (let off = 16; off + 4 <= boxSize; off += 4) {
+                    const compat = readBrand(off);
+                    if (compat === 'avif' || compat === 'avis') {
+                        return { kind: 'raster', mime: 'image/avif' };
+                    }
+                }
+            }
+
+            if (!bytes.includes(0)) {
+                let textHead = new TextDecoder('utf-8', { fatal: false }).decode(bytes).replace(/^\uFEFF/, '').trimStart();
+                let prev = '';
+                while (textHead !== prev) {
+                    prev = textHead;
+                    textHead = textHead
+                        .replace(/^<\?xml[\s\S]*?\?>\s*/i, '')
+                        .replace(/^<!--[\s\S]*?-->\s*/, '')
+                        .replace(/^<!DOCTYPE[\s\S]*?>\s*/i, '')
+                        .trimStart();
+                }
+                if (/^<svg(?:\s|>|\/)/i.test(textHead)) {
+                    return { kind: 'svg', mime: 'image/svg+xml' };
+                }
+            }
+        } catch (e) {}
+        return { kind: 'unsupported', mime: '' };
     }
 
     function parseSvgLengthToPx(raw) {
@@ -1885,7 +1930,24 @@
         }
 
         const svgEl = doc.documentElement;
-        doc.querySelectorAll('script').forEach(node => node.remove());
+        for (const node of Array.from(doc.querySelectorAll('*'))) {
+            const tag = (node.localName || '').toLowerCase();
+            if (tag === 'script' || tag === 'foreignobject') {
+                node.remove();
+                continue;
+            }
+            for (const attr of Array.from(node.attributes)) {
+                const attrName = attr.name.toLowerCase();
+                if (attrName.startsWith('on')) {
+                    node.removeAttribute(attr.name);
+                } else if (attrName === 'href' || attrName === 'xlink:href') {
+                    const cleanVal = attr.value.replace(/[\s\u0000-\u001F]+/g, '').toLowerCase();
+                    if (/^(?:javascript:|vbscript:|data:text\/html)/.test(cleanVal)) {
+                        node.removeAttribute(attr.name);
+                    }
+                }
+            }
+        }
 
         if (svgEl.getAttribute('xmlns') !== 'http://www.w3.org/2000/svg') {
             svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
@@ -1982,15 +2044,19 @@
         updateOrigResLabel();
     }
 
-    async function decodeImageFromFile(file) {
-        if (!file || !isSupportedImageFile(file)) {
+    async function decodeImageFromFile(file, knownSniff = null) {
+        const sniff = knownSniff || await sniffImageFile(file);
+        if (!sniff || sniff.kind === 'unsupported') {
             throw new Error('Formato no compatible. Usa JPG, PNG, WEBP, SVG, AVIF, GIF o BMP.');
         }
-        let blobToLoad = file;
-        const isSvg = isSvgFile(file);
+        let blobToLoad;
+        const isSvg = sniff.kind === 'svg';
         if (isSvg) {
             const prepared = await prepareSvgForImage(file);
             blobToLoad = prepared.blob;
+        } else {
+            const currentMime = (file.type || '').toLowerCase();
+            blobToLoad = currentMime === sniff.mime ? file : file.slice(0, file.size, sniff.mime);
         }
         const objectUrl = URL.createObjectURL(blobToLoad);
         return await new Promise((resolve, reject) => {
@@ -2335,7 +2401,7 @@
             if (!item || (item.thumbUrl && !item.thumbDirty)) continue;
             const capturedVer = item.thumbVer;
             try {
-                const decoded = await decodeImageFromFile(item.file);
+                const decoded = await decodeImageFromFile(item.file, item.sniff || null);
                 if (genSeq !== batchThumbGenSeq) return;
                 const url = await createThumbnailBlobUrl(decoded.img, item.rot || 0, Boolean(item.mirror));
                 if (!url) continue;
@@ -2390,7 +2456,7 @@
 
         let decoded;
         try {
-            decoded = await decodeImageFromFile(targetItem.file);
+            decoded = await decodeImageFromFile(targetItem.file, targetItem.sniff || null);
         } catch (err) {
             if (seq !== loadSeq) return;
             setFileError(err && err.message ? err.message : 'No se pudo cargar la imagen.');
@@ -2456,13 +2522,14 @@
         renderBatchStrip();
     }
 
-    function createBatchItemRecord(file) {
+    function createBatchItemRecord(file, sniff = null) {
         return {
             id: ++batchNextId,
             file,
             name: file.name || `imagen_${batchNextId}.png`,
             size: file.size || 0,
-            isSvg: isSvgFile(file),
+            sniff,
+            isSvg: sniff ? sniff.kind === 'svg' : false,
             thumbUrl: '',
             thumbDirty: false,
             thumbVer: 0,
@@ -2481,9 +2548,13 @@
     async function loadFilesIntoBatch(fileList, { append = false } = {}) {
         const candidates = Array.from(fileList || []).filter(Boolean);
         if (!candidates.length) return;
-        const validFiles = candidates.filter(isSupportedImageFile);
-        const skippedCount = candidates.length - validFiles.length;
-        if (!validFiles.length) {
+        const inspected = await Promise.all(candidates.map(async (file) => ({
+            file,
+            sniff: await sniffImageFile(file)
+        })));
+        const validEntries = inspected.filter((entry) => entry.sniff.kind !== 'unsupported');
+        const skippedCount = candidates.length - validEntries.length;
+        if (!validEntries.length) {
             setFileError('Formato no compatible. Usa JPG, PNG, WEBP, SVG, AVIF, GIF o BMP.');
             return;
         }
@@ -2496,13 +2567,13 @@
             globalOrient = { rot: 0, mirror: false };
             transformApplyAll = false;
             fitOnlyActiveMode = false;
-            batchItems = validFiles.map(createBatchItemRecord);
+            batchItems = validEntries.map((entry) => createBatchItemRecord(entry.file, entry.sniff));
             activeBatchIndex = -1;
             await activateBatchItem(0, { skipSaveOutgoing: true, resetAllRecipe: true, playBalbinoShine: true });
         } else {
             saveActiveItemToBatch({ refreshBadgeOnly: true });
             const firstNewIdx = batchItems.length;
-            const added = validFiles.map(createBatchItemRecord);
+            const added = validEntries.map((entry) => createBatchItemRecord(entry.file, entry.sniff));
             batchItems.push(...added);
             renderBatchStrip();
             if (activeBatchIndex < 0) {
@@ -4543,7 +4614,7 @@
                 if (batchAbortRequested) break;
 
                 try {
-                    const decoded = await decodeImageFromFile(item.file);
+                    const decoded = await decodeImageFromFile(item.file, item.sniff || null);
                     if (batchAbortRequested) break;
 
                     const oriented = buildOrientedCanvas(
@@ -4940,8 +5011,8 @@
     }
     window.addEventListener('resize', () => { if (image) updateCanvas(); });
 
-    const APP_VERSION = 'v2.0.0-beta.10';
-    const APP_BUILD_DATE = '15/11/2026';
+    const APP_VERSION = 'v2.0.0-beta.11';
+    const APP_BUILD_DATE = '13/12/2026';
 
     const versionBadge = document.getElementById('app-version-badge');
     if (versionBadge) {
@@ -5186,12 +5257,17 @@
                     });
                 });
                 let lastSwUpdateCheck = Date.now();
+                const checkForSwUpdate = (force = false) => {
+                    if (typeof reg.update !== 'function') return;
+                    const now = Date.now();
+                    if (!force && now - lastSwUpdateCheck < 60000) return;
+                    lastSwUpdateCheck = now;
+                    reg.update().catch(() => {});
+                };
                 document.addEventListener('visibilitychange', () => {
-                    if (document.visibilityState === 'visible' && typeof reg.update === 'function' && Date.now() - lastSwUpdateCheck >= 60000) {
-                        lastSwUpdateCheck = Date.now();
-                        reg.update().catch(() => {});
-                    }
+                    if (document.visibilityState === 'visible') checkForSwUpdate(false);
                 });
+                window.addEventListener('online', () => checkForSwUpdate(true));
             } catch (e) {}
         });
     }

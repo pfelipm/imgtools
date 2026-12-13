@@ -1,4 +1,4 @@
-const CACHE_NAME = 'imgtools-cache-v2.0.0-beta.10';
+const CACHE_VERSION = 'imgtools-cache-v2.0.0-beta.11';
 const SHARED_CACHE_KEY = './__shared-image__';
 const APP_SHELL = [
     './',
@@ -8,12 +8,13 @@ const APP_SHELL = [
     './icons/icon-192.png',
     './icons/icon-512.png',
     './icons/icon-maskable-512.png',
-    './icons/apple-touch-icon.png'
+    './icons/apple-touch-icon.png',
+    './icons/avatar.webp'
 ];
 
 self.addEventListener('install', (event) => {
     event.waitUntil((async () => {
-        const cache = await caches.open(CACHE_NAME);
+        const cache = await caches.open(CACHE_VERSION);
         await cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: 'reload' })));
     })());
 });
@@ -23,7 +24,7 @@ self.addEventListener('activate', (event) => {
         const keys = await caches.keys();
         await Promise.all(
             keys
-                .filter((key) => key.startsWith('imgtools-cache-') && key !== CACHE_NAME)
+                .filter((key) => key.startsWith('imgtools-cache-') && key !== CACHE_VERSION)
                 .map((key) => caches.delete(key))
         );
         await self.clients.claim();
@@ -45,7 +46,7 @@ self.addEventListener('fetch', (event) => {
                 const formData = await event.request.formData();
                 const rawFiles = formData.getAll('image').filter((f) => f && typeof f.arrayBuffer === 'function');
                 if (rawFiles.length > 0) {
-                    const cache = await caches.open(CACHE_NAME);
+                    const cache = await caches.open(CACHE_VERSION);
                     const sharedKeyUrl = new URL(SHARED_CACHE_KEY, self.location.href).href;
                     const firstFile = rawFiles[0];
                     await cache.put(
@@ -87,9 +88,9 @@ self.addEventListener('fetch', (event) => {
     }
 
     event.respondWith((async () => {
-        const cache = await caches.open(CACHE_NAME);
+        const cache = await caches.open(CACHE_VERSION);
         const isNavigate = event.request.mode === 'navigate';
-        const cached = await cache.match(event.request, { ignoreSearch: isNavigate });
+        const cached = await cache.match(event.request, { ignoreSearch: isNavigate }) || (!isNavigate ? await cache.match(event.request.url) : undefined);
         if (cached) {
             return cached;
         }
