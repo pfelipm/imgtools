@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'imgtools-cache-v2.0.1';
+const CACHE_VERSION = 'imgtools-cache-v2.0.2';
 const SHARED_CACHE_KEY = './__shared-image__';
 const APP_SHELL = [
     './',
@@ -6,6 +6,7 @@ const APP_SHELL = [
     './manifest.json',
     './icons/icon.svg',
     './icons/icon-192.png',
+    './icons/icon-maskable-192.png',
     './icons/icon-512.png',
     './icons/icon-maskable-512.png',
     './icons/apple-touch-icon.png',
